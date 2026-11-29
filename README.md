@@ -1,34 +1,41 @@
-![Datoso](https://github.com/laromicas/datoso/blob/master/bearlogo.png)
+![Datoso](https://github.com/laromicas/datoso/blob/master/bearlogo.png?raw=true)
 
-# Datoso Seed Whdload
+# Datoso Seed WHDLoad
 
-Datoso is a WIP Python command line tool to download and organize your Dat Roms.
-As today the tool supports dat-omatic, redump, and translated-english dats.
-It merges all the dats in a tree folder structure thought to use with Emulators rather than dats.
-The dat file format must be compatible with [ROMVault](https://www.romvault.com/).
+[Datoso](https://github.com/laromicas/datoso) is a Python command line tool that downloads DAT files and organizes
+them into a [ROMVault](https://www.romvault.com/)-compatible DatRoot.
+This seed adds the WHDLoad DATs for the Commodore Amiga.
 
-WHDLoad is a collection of Amiga Roms
+> **Work in progress:** 1.3.0 is on PyPI, but there will be no new releases until it is finished. Its source has not
+> been updated since 2008, and `datoso import` can't recognize its DATs yet.
+
+## What it fetches
+
+The ClrMamePro DATs published at [armaxweb.free.fr](http://armaxweb.free.fr/) (Demos, Games, Games New, Games Old and
+Magazines), processed into `Computer/Commodore/Amiga/WHDLoad/<set>`.
 
 ## Installation
 
-Datoso requires python 3.10+.
+Requires Python 3.11+. Use pip (a virtual environment is recommended):
 
-Use pip (recommended to use a virtual environment):
-
-``` bash
-# Install datoso base (doesn't do much without real plugins)
-pip install datoso_seed_whdload
-
+```bash
+pip install datoso-seed-whdload
 ```
 
 ## Usage
 
-Check [Datoso](https://github.com/laromicas/datoso) for usage.
+```bash
+datoso whdload --fetch --process   # or -f -p
+datoso whdload -h                  # every option
+```
 
+See [Datoso](https://github.com/laromicas/datoso) for configuration and the other commands.
 
 ## TODO
 
--   Tests
+- A real `rules.py` rule (`author "ARMAX"`, names `Commodore Amiga - WHDLoad - <set>`)
+- A maintained source
+- Tests
 
 ## Contributing
 
