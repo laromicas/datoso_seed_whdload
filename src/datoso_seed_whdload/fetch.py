@@ -1,4 +1,5 @@
 """Fetch and download DAT files."""
+import logging
 import os
 import urllib.request
 import zipfile
@@ -13,6 +14,8 @@ from dateutil import tz
 from datoso.configuration.folder_helper import Folders
 from datoso.helpers.download import DownloadProgress, downloader
 from datoso_seed_whdload import __prefix__
+
+logger = logging.getLogger(__name__)
 
 NAME = 'WHDLoad'
 WHDLOAD_URL = 'http://armaxweb.free.fr/'
@@ -38,7 +41,7 @@ def download_dats(folder_helper: Folders) -> None:
 
     def get_dat_links(name: str, url: str) -> list:
         """Get the DAT links."""
-        print(f'Fetching {name} DAT files')
+        logger.info('Fetching %s DAT files', name)
         if not url.startswith(('http:', 'https:')):
             msg = 'URL must start with "http:" or "https:"'
             raise ValueError(msg)
@@ -58,7 +61,7 @@ def download_dats(folder_helper: Folders) -> None:
 
     links = get_dat_links(NAME, WHDLOAD_URL)
 
-    print(f'Downloading {NAME} DAT files')
+    logger.info('Downloading %s DAT files', NAME)
     with DownloadProgress(total=len(links), description=f'{len(links)} DAT file(s)') as progress, \
             ThreadPoolExecutor(max_workers=10) as executor:
         futures = [
@@ -76,7 +79,7 @@ def download_dats(folder_helper: Folders) -> None:
             zip_ref.extractall(path)
         Path.unlink(file)
 
-    print('\nZipping files for backup')
+    logger.info('Zipping files for backup')
     backup_daily_name = f'whdload-{datetime.now(tz.tzlocal()).strftime("%Y-%m-%d")}.zip'
     with zipfile.ZipFile(folder_helper.backup / backup_daily_name, 'w') as zip_ref:
         for root, _, files in os.walk(folder_helper.dats):
